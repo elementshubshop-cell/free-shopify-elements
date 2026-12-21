@@ -1,0 +1,192 @@
+{% comment %}
+  Elements Hub free element section: Floating Label Input.
+  Add this file in Online Store > Themes > Edit code > Sections, save, then
+  open Customize > Add section and choose it under Elements Hub Elements.
+  Everything (markup, CSS, JS, settings) is in this one file. No assets needed.
+{% endcomment %}
+<section id="eh-element-{{ section.id }}" class="eh-element-section" style="--eh-accent:{{ section.settings.accent_color }};--eh-bg:{{ section.settings.background_color }};--eh-text:{{ section.settings.text_color }};--eh-border:{{ section.settings.border_color }};--eh-width:{{ section.settings.width }}px;--eh-justify:{% case section.settings.alignment %}{% when 'left' %}flex-start{% when 'right' %}flex-end{% else %}center{% endcase %};padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px; margin-top: {{ section.settings.margin_top }}px; margin-bottom: {{ section.settings.margin_bottom }}px;text-align:{{ section.settings.alignment }};">
+<div class="eh-el-row">
+  <form class="eh-el-float-form" action="{{ section.settings.form_link | default: routes.search_url }}" method="get">
+    <div class="eh-el-float">
+      <input type="{{ section.settings.input_type }}" name="{{ section.settings.field_name | default: 'q' | escape }}" id="eh-float-{{ section.id }}" placeholder=" " aria-label="{{ section.settings.placeholder | default: section.settings.label | escape }}"{% if section.settings.input_type == 'email' %} autocomplete="email"{% endif %}>
+      <label for="eh-float-{{ section.id }}">{{ section.settings.label }}</label>
+    </div>
+    {% if section.settings.button_text != blank %}<button type="submit" class="eh-el-float-btn">{{ section.settings.button_text }}</button>{% endif %}
+  </form>
+</div>
+</section>
+{% stylesheet %}
+.eh-el-row{display:flex;justify-content:var(--eh-justify)}
+.eh-el-float-form{display:flex;gap:8px;width:min(var(--eh-width,280px),100%);align-items:stretch}.eh-el-float{position:relative;flex:1;min-width:0;text-align:left}.eh-el-float-btn{border:0;cursor:pointer;background:var(--eh-accent);color:#fff;font:inherit;font-weight:800;border-radius:13px;padding:0 18px}
+.eh-el-float input{width:100%;box-sizing:border-box;font:inherit;padding:16px 14px 8px;border:2px solid var(--eh-border,#d7e4e8);border-radius:13px;background:var(--eh-bg,#fff);color:var(--eh-text,#102a3a);outline:0;transition:border-color .2s}
+.eh-el-float label{position:absolute;left:14px;top:14px;color:#7d97a3;font-weight:600;pointer-events:none;transition:all .18s;background:transparent}
+.eh-el-float input:focus{border-color:var(--eh-accent)}
+.eh-el-float input:focus+label,.eh-el-float input:not(:placeholder-shown)+label{top:5px;font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--eh-accent)}
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "Floating Label Input",
+  "tag": "section",
+  "class": "eh-element-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Email address"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent color",
+      "default": "#007f6d"
+    },
+    {
+      "type": "select",
+      "id": "input_type",
+      "label": "Input type",
+      "options": [
+        {
+          "value": "email",
+          "label": "Email"
+        },
+        {
+          "value": "text",
+          "label": "Text"
+        },
+        {
+          "value": "search",
+          "label": "Search"
+        },
+        {
+          "value": "tel",
+          "label": "Phone"
+        }
+      ],
+      "default": "email"
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Placeholder / screen reader label"
+    },
+    {
+      "type": "text",
+      "id": "field_name",
+      "label": "Field name",
+      "default": "q",
+      "info": "Name sent with the form, for example q for search or email."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Submit"
+    },
+    {
+      "type": "url",
+      "id": "form_link",
+      "label": "Form destination link",
+      "info": "Where the form sends. Empty uses store search."
+    },
+    {
+      "type": "range",
+      "id": "width",
+      "label": "Width",
+      "min": 220,
+      "max": 560,
+      "step": 20,
+      "unit": "px",
+      "default": 280
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Input background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#102a3a"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border color",
+      "default": "#d7e4e8"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Margin top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Margin bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Floating Label Input",
+      "category": "Elements Hub Elements"
+    }
+  ]
+}
+{% endschema %}

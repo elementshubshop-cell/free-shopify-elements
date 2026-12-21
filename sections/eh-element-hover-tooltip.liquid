@@ -1,0 +1,120 @@
+{% comment %}
+  Elements Hub free element section: Hover Tooltip.
+  Add this file in Online Store > Themes > Edit code > Sections, save, then
+  open Customize > Add section and choose it under Elements Hub Elements.
+  Everything (markup, CSS, JS, settings) is in this one file. No assets needed.
+{% endcomment %}
+<section id="eh-element-{{ section.id }}" class="eh-element-section" style="--eh-button:{{ section.settings.button_color }};--eh-justify:{% case section.settings.alignment %}{% when 'left' %}flex-start{% when 'right' %}flex-end{% else %}center{% endcase %};padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px; margin-top: {{ section.settings.margin_top }}px; margin-bottom: {{ section.settings.margin_bottom }}px;text-align:{{ section.settings.alignment }};">
+<span class="eh-el-tip" data-eh-tip>
+  <button type="button" aria-expanded="false">{{ section.settings.button_text }}</button>
+  <span class="eh-el-tip-box" role="tooltip">{{ section.settings.tooltip_text }}</span>
+</span>
+<script>
+(function(){var root=document.currentScript.closest("section");if(!root||root.dataset.ehBound)return;root.dataset.ehBound="1";
+var tip=root.querySelector("[data-eh-tip]");if(!tip)return;var btn=tip.querySelector("button");
+btn.addEventListener("click",function(){var open=tip.classList.toggle("eh-el-tip-open");btn.setAttribute("aria-expanded",open?"true":"false");});})();
+</script>
+</section>
+{% stylesheet %}
+.eh-el-tip{position:relative;display:inline-block}
+.eh-el-tip>button{border:0;cursor:pointer;background:var(--eh-button);color:#fff;font:inherit;font-weight:800;padding:13px 24px;border-radius:12px}
+.eh-el-tip .eh-el-tip-box{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translate(-50%,6px);background:var(--eh-button);color:#eaf6f4;font-size:.8rem;font-weight:700;border-radius:10px;padding:9px 13px;white-space:nowrap;max-width:82vw;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:5;box-shadow:0 14px 30px rgba(7,28,44,.35)}
+.eh-el-tip:hover .eh-el-tip-box,.eh-el-tip:focus-within .eh-el-tip-box,.eh-el-tip.eh-el-tip-open .eh-el-tip-box{opacity:1;transform:translate(-50%,0)}
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "Hover Tooltip",
+  "tag": "section",
+  "class": "eh-element-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Size help"
+    },
+    {
+      "type": "text",
+      "id": "tooltip_text",
+      "label": "Tooltip text",
+      "default": "Between sizes? Size up."
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button and tooltip color",
+      "default": "#071c2c"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 56,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Margin top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Margin bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hover Tooltip",
+      "category": "Elements Hub Elements"
+    }
+  ]
+}
+{% endschema %}

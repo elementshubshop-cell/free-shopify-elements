@@ -1,0 +1,126 @@
+{% comment %}
+  Elements Hub free element section: Bouncing Dots Loader.
+  Add this file in Online Store > Themes > Edit code > Sections, save, then
+  open Customize > Add section and choose it under Elements Hub Elements.
+  Everything (markup, CSS, JS, settings) is in this one file. No assets needed.
+{% endcomment %}
+<section id="eh-element-{{ section.id }}" class="eh-element-section" style="--eh-accent:{{ section.settings.accent_color }};--eh-dot-2:{{ section.settings.dot_2_color }};--eh-dot-3:{{ section.settings.dot_3_color }};--eh-justify:{% case section.settings.alignment %}{% when 'left' %}flex-start{% when 'right' %}flex-end{% else %}center{% endcase %};padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px; margin-top: {{ section.settings.margin_top }}px; margin-bottom: {{ section.settings.margin_bottom }}px;text-align:{{ section.settings.alignment }};">
+<div class="eh-el-dots" role="status" aria-label="{{ section.settings.loading_label | escape }}"><i></i><i></i><i></i></div>{% if section.settings.show_label and section.settings.loading_label != blank %}<p class="eh-el-dots-label">{{ section.settings.loading_label }}</p>{% endif %}
+</section>
+{% stylesheet %}
+.eh-el-dots{display:flex;gap:9px;justify-content:var(--eh-justify)}
+.eh-el-dots i{width:16px;height:16px;border-radius:50%;background:var(--eh-accent);animation:ehElBounce .9s ease-in-out infinite}
+.eh-el-dots i:nth-child(2){animation-delay:.14s;background:var(--eh-dot-2,#1d9fd8)}
+.eh-el-dots i:nth-child(3){animation-delay:.28s;background:var(--eh-dot-3,#25d0b2)}
+.eh-el-dots-label{font-weight:700;margin:10px 0 0}@keyframes ehElBounce{0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(-14px) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.eh-el-dots i{animation:none}}
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "Bouncing Dots Loader",
+  "tag": "section",
+  "class": "eh-element-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "loading_label",
+      "label": "Loading label",
+      "default": "Loading"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "First dot color",
+      "default": "#007f6d"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_label",
+      "label": "Show loading text",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "dot_2_color",
+      "label": "Second dot color",
+      "default": "#1d9fd8"
+    },
+    {
+      "type": "color",
+      "id": "dot_3_color",
+      "label": "Third dot color",
+      "default": "#25d0b2"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Margin top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Margin bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bouncing Dots Loader",
+      "category": "Elements Hub Elements"
+    }
+  ]
+}
+{% endschema %}

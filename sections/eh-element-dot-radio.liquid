@@ -1,0 +1,146 @@
+{% comment %}
+  Elements Hub free element section: Dot Radio Buttons.
+  Add this file in Online Store > Themes > Edit code > Sections, save, then
+  open Customize > Add section and choose it under Elements Hub Elements.
+  Everything (markup, CSS, JS, settings) is in this one file. No assets needed.
+{% endcomment %}
+<section id="eh-element-{{ section.id }}" class="eh-element-section" style="--eh-accent:{{ section.settings.accent_color }};--eh-justify:{% case section.settings.alignment %}{% when 'left' %}flex-start{% when 'right' %}flex-end{% else %}center{% endcase %};padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px; margin-top: {{ section.settings.margin_top }}px; margin-bottom: {{ section.settings.margin_bottom }}px;text-align:{{ section.settings.alignment }};">
+{% if section.settings.show_label and section.settings.group_label != blank %}<p class="eh-el-radio-label">{{ section.settings.group_label }}</p>{% endif %}
+<div role="radiogroup" aria-label="{{ section.settings.group_label | escape }}">
+  {% if section.settings.option_1 != blank %}<label class="eh-el-radio"><input type="radio" name="properties[{{ section.settings.group_label | escape }}]" value="{{ section.settings.option_1 | escape }}"{% if section.settings.default_option == '1' %} checked{% endif %}> {{ section.settings.option_1 }}</label>{% endif %}
+  {% if section.settings.option_2 != blank %}<label class="eh-el-radio"><input type="radio" name="properties[{{ section.settings.group_label | escape }}]" value="{{ section.settings.option_2 | escape }}"{% if section.settings.default_option == '2' %} checked{% endif %}> {{ section.settings.option_2 }}</label>{% endif %}
+</div>
+</section>
+{% stylesheet %}
+.eh-el-radio-label{font-weight:800;margin:0 0 10px}.eh-el-radio{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-weight:700;margin:0 8px;text-align:left}
+.eh-el-radio input{appearance:none;-webkit-appearance:none;width:26px;height:26px;flex:none;border:2.5px solid #9db8c4;border-radius:50%;background:#fff;cursor:pointer;display:grid;place-items:center;margin:0;transition:border-color .18s}
+.eh-el-radio input::before{content:"";width:13px;height:13px;border-radius:50%;background:var(--eh-accent);transform:scale(0);transition:transform .2s cubic-bezier(.34,1.8,.5,1)}
+.eh-el-radio input:checked{border-color:var(--eh-accent)}
+.eh-el-radio input:checked::before{transform:scale(1)}
+.eh-el-radio input:focus-visible{outline:3px solid var(--eh-accent);outline-offset:3px}
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "Dot Radio Buttons",
+  "tag": "section",
+  "class": "eh-element-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "group_label",
+      "label": "Group label",
+      "default": "Delivery"
+    },
+    {
+      "type": "text",
+      "id": "option_1",
+      "label": "Option 1",
+      "default": "Standard"
+    },
+    {
+      "type": "text",
+      "id": "option_2",
+      "label": "Option 2",
+      "default": "Express"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent color",
+      "default": "#007f6d"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_label",
+      "label": "Show group label",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "default_option",
+      "label": "Selected by default",
+      "options": [
+        {
+          "value": "1",
+          "label": "Option 1"
+        },
+        {
+          "value": "2",
+          "label": "Option 2"
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Margin top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Margin bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Dot Radio Buttons",
+      "category": "Elements Hub Elements"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,164 @@
+{% comment %}
+  Elements Hub free element section: Gradient Glow Button.
+  Add this file in Online Store > Themes > Edit code > Sections, save, then
+  open Customize > Add section and choose it under Elements Hub Elements.
+  Everything (markup, CSS, JS, settings) is in this one file. No assets needed.
+{% endcomment %}
+<section id="eh-element-{{ section.id }}" class="eh-element-section" style="--eh-gradient-start:{{ section.settings.gradient_start }};--eh-gradient-end:{{ section.settings.gradient_end }};--eh-text:{{ section.settings.text_color }};--eh-justify:{% case section.settings.alignment %}{% when 'left' %}flex-start{% when 'right' %}flex-end{% else %}center{% endcase %};padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px; margin-top: {{ section.settings.margin_top }}px; margin-bottom: {{ section.settings.margin_bottom }}px;text-align:{{ section.settings.alignment }};">
+{% if section.settings.product != blank %}{% form 'product', section.settings.product, class: 'eh-el-glow-form' %}<input type="hidden" name="id" value="{{ section.settings.product.selected_or_first_available_variant.id }}"><input type="hidden" name="quantity" value="1"><button type="submit" class="eh-el-glow" data-eh-glow data-text="{{ section.settings.text | escape }}" data-adding="{{ section.settings.adding_text | escape }}" data-added="{{ section.settings.added_text | escape }}"{% unless section.settings.product.available %} disabled{% endunless %}>{% if section.settings.product.available %}{{ section.settings.text }}{% else %}{{ section.settings.sold_out_text }}{% endif %}</button>{% endform %}{% elsif section.settings.link != blank %}<a class="eh-el-glow" href="{{ section.settings.link }}"{% if section.settings.open_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ section.settings.text }}</a>{% else %}<span class="eh-el-glow" aria-disabled="true">{{ section.settings.text }}</span>{% endif %}
+<script>
+(function(){var root=document.currentScript.closest("section");if(!root||root.dataset.ehBound)return;root.dataset.ehBound="1";
+var form=root.querySelector(".eh-el-glow-form");if(!form)return;var btn=form.querySelector("[data-eh-glow]");
+form.addEventListener("submit",function(e){e.preventDefault();if(btn.disabled)return;btn.disabled=true;
+btn.innerHTML='<span class="eh-el-spin"></span>'+btn.dataset.adding;
+fetch("{{ routes.cart_add_url }}.js",{method:"POST",body:new FormData(form),headers:{"Accept":"application/json"},credentials:"same-origin"})
+.then(function(r){if(!r.ok)throw new Error("add");btn.textContent=btn.dataset.added;setTimeout(function(){btn.textContent=btn.dataset.text;btn.disabled=false;},2200);})
+.catch(function(){btn.textContent=btn.dataset.text;btn.disabled=false;});});})();
+</script>
+</section>
+{% stylesheet %}
+.eh-el-glow{position:relative;display:inline-block;border:0;cursor:pointer;color:var(--eh-text,#04222b);font:inherit;font-weight:800;font-size:.95rem;padding:15px 30px;border-radius:999px;background:linear-gradient(92deg,var(--eh-gradient-start),var(--eh-gradient-end));box-shadow:0 10px 26px color-mix(in srgb,var(--eh-gradient-start) 45%,transparent);text-decoration:none;transition:transform .2s,box-shadow .2s}
+.eh-el-glow:hover,.eh-el-glow:focus-visible{transform:translateY(-3px) scale(1.03);box-shadow:0 18px 38px color-mix(in srgb,var(--eh-gradient-start) 60%,transparent)}
+.eh-el-glow:active{transform:scale(.96)}
+.eh-el-spin{width:16px;height:16px;border:2.5px solid rgba(4,34,43,.3);border-top-color:#04222b;border-radius:50%;display:inline-block;vertical-align:-3px;margin-right:8px;animation:ehElRot .7s linear infinite}
+@keyframes ehElRot{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.eh-el-glow{transition:none}}
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "Gradient Glow Button",
+  "tag": "section",
+  "class": "eh-element-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Button text",
+      "default": "Add to cart"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Button link"
+    },
+    {
+      "type": "color",
+      "id": "gradient_start",
+      "label": "Gradient start",
+      "default": "#25d0b2"
+    },
+    {
+      "type": "color",
+      "id": "gradient_end",
+      "label": "Gradient end",
+      "default": "#1d9fd8"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product to add",
+      "info": "Pick a product and the button adds it to cart. Leave empty to use the link."
+    },
+    {
+      "type": "text",
+      "id": "adding_text",
+      "label": "Adding text",
+      "default": "Adding..."
+    },
+    {
+      "type": "text",
+      "id": "added_text",
+      "label": "Added text",
+      "default": "Added ✓"
+    },
+    {
+      "type": "text",
+      "id": "sold_out_text",
+      "label": "Sold out text",
+      "default": "Sold out"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_new_tab",
+      "label": "Open link in new tab",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#04222b"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Margin top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Margin bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gradient Glow Button",
+      "category": "Elements Hub Elements"
+    }
+  ]
+}
+{% endschema %}

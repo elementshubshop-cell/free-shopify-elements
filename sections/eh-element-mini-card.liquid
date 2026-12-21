@@ -1,0 +1,222 @@
+{% comment %}
+  Elements Hub free element section: Product Mini Card.
+  Add this file in Online Store > Themes > Edit code > Sections, save, then
+  open Customize > Add section and choose it under Elements Hub Elements.
+  Everything (markup, CSS, JS, settings) is in this one file. No assets needed.
+{% endcomment %}
+{%- assign eh_product = section.settings.product -%}
+{%- assign eh_title = section.settings.title -%}
+{%- if eh_title == 'Everyday Hoodie' -%}{%- assign eh_title = '' -%}{%- endif -%}
+{%- assign eh_price_text = section.settings.price_text -%}
+{%- if eh_price_text == '$49' and eh_title == blank -%}{%- assign eh_price_text = '' -%}{%- endif -%}
+{%- assign eh_rating = section.settings.rating_text -%}
+{%- if eh_rating == '★ 4.9' -%}{%- assign eh_rating = '' -%}{%- endif -%}
+{%- assign eh_show = false -%}
+{%- if eh_product != blank or request.design_mode -%}{%- assign eh_show = true -%}
+{%- elsif section.settings.link != blank and eh_title != blank -%}{%- assign eh_show = true -%}{%- endif -%}
+<section id="eh-element-{{ section.id }}" class="eh-element-section"{% unless eh_show %} hidden{% endunless %} style="--eh-accent:{{ section.settings.accent_color }};--eh-justify:{% case section.settings.alignment %}{% when 'left' %}flex-start{% when 'right' %}flex-end{% else %}center{% endcase %};padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px; margin-top: {{ section.settings.margin_top }}px; margin-bottom: {{ section.settings.margin_bottom }}px;text-align:{{ section.settings.alignment }};">
+<div class="eh-el-row">
+  <div class="eh-el-mini">
+    <div class="eh-el-mini-ph">
+      {%- if eh_product != blank and eh_product.featured_image != blank -%}
+        {{ eh_product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: eh_product.title }}
+      {%- elsif section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 600 | image_tag: loading: 'lazy', alt: eh_title }}
+      {%- else -%}
+        <div class="eh-el-mini-placeholder" aria-hidden="true"></div>
+      {%- endif -%}
+    </div>
+    <div class="eh-el-mini-body">
+      <span><b>{% if eh_product != blank %}{{ eh_product.title }}{% elsif eh_title != blank %}{{ eh_title }}{% else %}Pick a product{% endif %}</b>
+      <small>{% if eh_product != blank %}<span data-eh-mini-price>{{ eh_product.selected_or_first_available_variant.price | money }}</span>{% elsif eh_price_text != blank %}{{ eh_price_text }}{% elsif request.design_mode %}Choose one in the section settings{% endif %}{% if eh_rating != blank %} · {{ eh_rating }}{% endif %}</small></span>
+      {%- if eh_product != blank -%}
+        {%- form 'product', eh_product, class: 'eh-el-mini-form' -%}
+          {%- if eh_product.variants.size > 1 -%}
+            <label class="eh-el-mini-sr" for="eh-mini-variant-{{ section.id }}">Variant</label>
+            <select class="eh-el-mini-variant" id="eh-mini-variant-{{ section.id }}" name="id" data-eh-mini-variant>
+              {%- for variant in eh_product.variants -%}
+                <option value="{{ variant.id }}" data-price="{{ variant.price | money }}" {% unless variant.available %}disabled{% endunless %}{% if variant == eh_product.selected_or_first_available_variant %} selected{% endif %}>{{ variant.title }}{% unless variant.available %} (sold out){% endunless %}</option>
+              {%- endfor -%}
+            </select>
+          {%- else -%}
+            <input type="hidden" name="id" value="{{ eh_product.selected_or_first_available_variant.id }}">
+          {%- endif -%}
+          <input type="hidden" name="quantity" value="1">
+          <button type="submit" class="eh-el-mini-add" data-eh-mini-add {% unless eh_product.available %}disabled{% endunless %}>{% if eh_product.available %}{{ section.settings.button_text }}{% else %}Sold out{% endif %}</button>
+        {%- endform -%}
+      {%- elsif section.settings.link != blank and eh_title != blank -%}
+        <a class="eh-el-mini-add" href="{{ section.settings.link }}"{% if section.settings.open_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ section.settings.button_text }}</a>
+      {%- else -%}
+        <button type="button" class="eh-el-mini-add" disabled>Pick a product</button>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+<p class="eh-el-mini-msg" data-eh-mini-msg aria-live="polite"></p>
+<script>
+(function(){var root=document.currentScript.closest("section");if(!root||root.dataset.ehBound)return;root.dataset.ehBound="1";
+var form=root.querySelector(".eh-el-mini-form");if(!form)return;
+var btn=form.querySelector("[data-eh-mini-add]"),msg=root.querySelector("[data-eh-mini-msg]"),
+    price=root.querySelector("[data-eh-mini-price]"),sel=form.querySelector("[data-eh-mini-variant]"),original=btn?btn.textContent:"";
+if(sel&&price)sel.addEventListener("change",function(){var o=sel.options[sel.selectedIndex];if(o&&o.dataset.price)price.textContent=o.dataset.price;});
+form.addEventListener("submit",function(e){e.preventDefault();if(!btn||btn.disabled)return;
+btn.disabled=true;btn.textContent="Adding...";if(msg){msg.textContent="";msg.classList.remove("eh-el-mini-msg-error");}
+fetch("{{ routes.cart_add_url }}.js",{method:"POST",body:new FormData(form),headers:{"Accept":"application/json"},credentials:"same-origin"})
+.then(function(r){return r.json().catch(function(){return{};}).then(function(data){return{ok:r.ok,data:data};});})
+.then(function(res){if(!res.ok)throw new Error(res.data.description||res.data.message||"Could not add this item. Please try again.");
+btn.textContent="Added ✓";if(msg)msg.textContent="Added to your cart.";
+document.dispatchEvent(new CustomEvent("eh:cart:added",{detail:res.data}));
+setTimeout(function(){btn.textContent=original;btn.disabled=false;},2200);})
+.catch(function(err){btn.textContent=original;btn.disabled=false;
+if(msg){msg.textContent=err.message;msg.classList.add("eh-el-mini-msg-error");}});});})();
+</script>
+</section>
+{% stylesheet %}
+.eh-element-section[hidden]{display:none}
+.eh-el-row{display:flex;justify-content:var(--eh-justify)}
+.eh-el-mini{width:min(230px,100%);background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 18px 38px rgba(7,28,44,.18);text-align:left;color:#102a3a;transition:transform .25s cubic-bezier(.22,.61,.36,1)}
+.eh-el-mini:hover{transform:translateY(-5px) rotate(-1deg)}
+.eh-el-mini-ph{height:104px;position:relative}
+.eh-el-mini-ph img,.eh-el-mini-placeholder{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 36%;display:block}
+.eh-el-mini-placeholder{background:linear-gradient(150deg,#25d0b2,#1d9fd8 55%,#071c2c)}
+.eh-el-mini-body{padding:13px 15px;display:flex;align-items:center;gap:10px}
+.eh-el-mini-body b{display:block;font-size:.92rem}
+.eh-el-mini-body small{color:#51707f;font-weight:700}
+.eh-el-mini-form{margin-left:auto;display:flex;align-items:center;gap:8px}
+.eh-el-mini-variant{max-width:110px;font:inherit;font-size:.85rem;padding:8px;border:1px solid #cbd8de;border-radius:999px;background:#fff;color:#102a3a}
+.eh-el-mini-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.eh-el-mini-msg{min-height:20px;margin:10px 0 0;font-weight:700;color:#102a3a}
+.eh-el-mini-msg:empty{display:none}
+.eh-el-mini-msg-error{color:#dc2626}
+.eh-el-mini-add{margin-left:auto;align-self:center;border:0;cursor:pointer;background:var(--eh-accent);color:#fff;font:inherit;font-weight:800;border-radius:999px;padding:9px 15px;min-height:38px;box-sizing:border-box;text-decoration:none;white-space:nowrap}
+.eh-el-mini-add[disabled]{opacity:.55;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){.eh-el-mini{transition:none}.eh-el-mini:hover{transform:none}}
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "Product Mini Card",
+  "tag": "section",
+  "class": "eh-element-section",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image (if no product)"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Fallback title (only if no product picked)"
+    },
+    {
+      "type": "text",
+      "id": "price_text",
+      "label": "Fallback price (only if no product picked)"
+    },
+    {
+      "type": "text",
+      "id": "rating_text",
+      "label": "Rating text (leave empty to hide)"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Add"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Button link",
+      "info": "Only if no product is picked. With a product, the button adds it to cart."
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Button color",
+      "default": "#007f6d"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_new_tab",
+      "label": "Open link in new tab",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Margin top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Margin bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Mini Card",
+      "category": "Elements Hub Elements"
+    }
+  ]
+}
+{% endschema %}

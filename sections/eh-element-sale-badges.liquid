@@ -1,0 +1,155 @@
+{% comment %}
+  Elements Hub free element section: Sale Badge Set.
+  Add this file in Online Store > Themes > Edit code > Sections, save, then
+  open Customize > Add section and choose it under Elements Hub Elements.
+  Everything (markup, CSS, JS, settings) is in this one file. No assets needed.
+{% endcomment %}
+<section id="eh-element-{{ section.id }}" class="eh-element-section" style="--eh-accent:{{ section.settings.accent_color }};--eh-badge-1:{{ section.settings.badge_1_color }};--eh-badge-3:{{ section.settings.badge_3_color }};--eh-badge-4:{{ section.settings.badge_4_color }};--eh-text:{{ section.settings.text_color }};--eh-justify:{% case section.settings.alignment %}{% when 'left' %}flex-start{% when 'right' %}flex-end{% else %}center{% endcase %};padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px; margin-top: {{ section.settings.margin_top }}px; margin-bottom: {{ section.settings.margin_bottom }}px;text-align:{{ section.settings.alignment }};">
+<div class="eh-el-badges">
+  {% if section.settings.badge_1 != blank %}<span class="eh-el-badge-sale">{{ section.settings.badge_1 }}</span>{% endif %}
+  {% if section.settings.badge_2 != blank %}<span class="eh-el-badge-new">{{ section.settings.badge_2 }}</span>{% endif %}
+  {% if section.settings.badge_3 != blank %}<span class="eh-el-badge-hot">{{ section.settings.badge_3 }}</span>{% endif %}
+  {% if section.settings.badge_4 != blank %}<span class="eh-el-badge-ltd">{{ section.settings.badge_4 }}</span>{% endif %}
+</div>
+</section>
+{% stylesheet %}
+.eh-el-badges{display:flex;gap:9px;flex-wrap:wrap;justify-content:var(--eh-justify)}
+.eh-el-badges span{font-size:.74rem;font-weight:900;letter-spacing:.05em;border-radius:999px;padding:7px 14px;color:var(--eh-text,#fff)}
+.eh-el-badges .eh-el-badge-sale{background:var(--eh-badge-1,#d0564a)}
+.eh-el-badges .eh-el-badge-new{background:var(--eh-accent)}
+.eh-el-badges .eh-el-badge-hot{background:var(--eh-badge-3,#ff4d00)}
+.eh-el-badges .eh-el-badge-ltd{background:var(--eh-badge-4,#111827)}
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "Sale Badge Set",
+  "tag": "section",
+  "class": "eh-element-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge_1",
+      "label": "Badge 1",
+      "default": "-40% SALE"
+    },
+    {
+      "type": "text",
+      "id": "badge_2",
+      "label": "Badge 2",
+      "default": "NEW IN"
+    },
+    {
+      "type": "text",
+      "id": "badge_3",
+      "label": "Badge 3",
+      "default": "SELLING FAST"
+    },
+    {
+      "type": "text",
+      "id": "badge_4",
+      "label": "Badge 4",
+      "default": "LIMITED"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "New badge color",
+      "default": "#007f6d"
+    },
+    {
+      "type": "color",
+      "id": "badge_1_color",
+      "label": "Badge 1 color",
+      "default": "#d0564a"
+    },
+    {
+      "type": "color",
+      "id": "badge_3_color",
+      "label": "Badge 3 color",
+      "default": "#ff4d00"
+    },
+    {
+      "type": "color",
+      "id": "badge_4_color",
+      "label": "Badge 4 color",
+      "default": "#111827"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Margin top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Margin bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sale Badge Set",
+      "category": "Elements Hub Elements"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,114 @@
+{% comment %}
+  Elements Hub free element section: Bounce Checkbox.
+  Add this file in Online Store > Themes > Edit code > Sections, save, then
+  open Customize > Add section and choose it under Elements Hub Elements.
+  Everything (markup, CSS, JS, settings) is in this one file. No assets needed.
+{% endcomment %}
+<section id="eh-element-{{ section.id }}" class="eh-element-section" style="--eh-accent:{{ section.settings.accent_color }};--eh-justify:{% case section.settings.alignment %}{% when 'left' %}flex-start{% when 'right' %}flex-end{% else %}center{% endcase %};padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px; margin-top: {{ section.settings.margin_top }}px; margin-bottom: {{ section.settings.margin_bottom }}px;text-align:{{ section.settings.alignment }};">
+<label class="eh-el-check"><input type="checkbox" name="properties[{{ section.settings.label | escape }}]" value="Yes"{% if section.settings.checked_by_default %} checked{% endif %}> {{ section.settings.label }}</label>
+</section>
+{% stylesheet %}
+.eh-el-check{display:inline-flex;align-items:center;gap:11px;cursor:pointer;font-weight:700;text-align:left}
+.eh-el-check input{appearance:none;-webkit-appearance:none;width:28px;height:28px;flex:none;border:2.5px solid #9db8c4;border-radius:9px;background:#fff;cursor:pointer;display:grid;place-items:center;transition:background .18s,border-color .18s,transform .18s;margin:0}
+.eh-el-check input::before{content:"";width:15px;height:15px;background:#fff;clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0%,43% 62%);transform:scale(0);transition:transform .22s cubic-bezier(.34,1.8,.5,1)}
+.eh-el-check input:checked{background:var(--eh-accent);border-color:var(--eh-accent);transform:scale(1.06)}
+.eh-el-check input:checked::before{transform:scale(1)}
+.eh-el-check input:focus-visible{outline:3px solid var(--eh-accent);outline-offset:3px}
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "Bounce Checkbox",
+  "tag": "section",
+  "class": "eh-element-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Add gift wrap, $5"
+    },
+    {
+      "type": "checkbox",
+      "id": "checked_by_default",
+      "label": "Checked by default",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent color",
+      "default": "#007f6d"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Margin top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Margin bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bounce Checkbox",
+      "category": "Elements Hub Elements"
+    }
+  ]
+}
+{% endschema %}

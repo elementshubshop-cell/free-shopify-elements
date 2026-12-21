@@ -1,0 +1,114 @@
+{% comment %}
+  Elements Hub free element section: Smooth Toggle Switch.
+  Add this file in Online Store > Themes > Edit code > Sections, save, then
+  open Customize > Add section and choose it under Elements Hub Elements.
+  Everything (markup, CSS, JS, settings) is in this one file. No assets needed.
+{% endcomment %}
+<section id="eh-element-{{ section.id }}" class="eh-element-section" style="--eh-accent:{{ section.settings.accent_color }};--eh-justify:{% case section.settings.alignment %}{% when 'left' %}flex-start{% when 'right' %}flex-end{% else %}center{% endcase %};padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px; margin-top: {{ section.settings.margin_top }}px; margin-bottom: {{ section.settings.margin_bottom }}px;text-align:{{ section.settings.alignment }};">
+<label class="eh-el-toggle"><input type="checkbox" name="properties[{{ section.settings.label | escape }}]" value="Yes"{% if section.settings.checked_by_default %} checked{% endif %}> {{ section.settings.label }}</label>
+</section>
+{% stylesheet %}
+.eh-el-toggle{display:inline-flex;align-items:center;gap:12px;cursor:pointer;font-weight:700;text-align:left}
+.eh-el-toggle input{appearance:none;-webkit-appearance:none;width:62px;height:34px;flex:none;border-radius:999px;background:#c9d8dd;cursor:pointer;position:relative;transition:background .25s;margin:0;border:0}
+.eh-el-toggle input::before{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(7,28,44,.3);transition:transform .28s cubic-bezier(.34,1.4,.5,1)}
+.eh-el-toggle input:checked{background:var(--eh-accent)}
+.eh-el-toggle input:checked::before{transform:translateX(28px)}
+.eh-el-toggle input:focus-visible{outline:3px solid var(--eh-accent);outline-offset:3px}
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "Smooth Toggle Switch",
+  "tag": "section",
+  "class": "eh-element-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "In stock only"
+    },
+    {
+      "type": "checkbox",
+      "id": "checked_by_default",
+      "label": "Checked by default",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent color",
+      "default": "#007f6d"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Margin top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Margin bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Smooth Toggle Switch",
+      "category": "Elements Hub Elements"
+    }
+  ]
+}
+{% endschema %}
